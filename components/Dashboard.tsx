@@ -9,9 +9,14 @@ import {
   PolarAngleAxis,
   Radar,
 } from "recharts";
-import { WcData, RawGame } from "@/lib/types";
+import { WcData, RawGame, AllTimeScorer, CuratedScorer } from "@/lib/types";
 import { loadWcData } from "@/lib/buildWc";
 import logo from "@/app/logo.png";
+import allTimeRaw from "@/data/allTimeScorers.json";
+import curatedRaw from "@/data/scorers2026.json";
+
+const allTimeScorers = allTimeRaw as AllTimeScorer[];
+const curatedScorers = curatedRaw as CuratedScorer[];
 
 const STAGE_ORDER = ["المجموعات", "دور الـ32", "دور الـ16", "ربع النهائي", "نصف النهائي", "النهائي"];
 
@@ -435,10 +440,11 @@ export default function Dashboard({ initialData }: { initialData: WcData }) {
     { id: "overview", label: "نظرة عامة", node: Overview },
     { id: "fixtures", label: "الجدول", node: FixturesTab },
     { id: "standings", label: "الترتيب", node: StandingsTab },
-    { id: "scorers", label: "الهدافون", node: <ScorersTab data={data} /> },
+    { id: "scorers", label: "الهدافون", node: <ScorersTab data={data} curated={curatedScorers} /> },
     { id: "records", label: "الأرقام القياسية", node: <RecordsTab data={data} /> },
     { id: "stadiums", label: "الملاعب", node: <StadiumsTab data={data} /> },
     { id: "analytics", label: "تحليلات", node: Analytics },
+    { id: "alltime", label: "عبر التاريخ", node: <AllTimeTab items={allTimeScorers} /> },
   ];
   const initialTab =
     (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab")) || "overview";
@@ -513,21 +519,78 @@ function FragmentRow({ stage, buckets, max }: { stage: string; buckets: number[]
   );
 }
 
-function ScorersTab({ data }: { data: WcData }) {
+function ScorersTab({ data, curated }: { data: WcData; curated: CuratedScorer[] }) {
+  const top = data.scorers[0]?.goals || 1;
   return (
-    <Card eyebrow="TOP SCORERS" title="الهدافون">
-      {data.scorers.map((s, i) => (
-        <div key={s.player} className="flex items-center gap-3 my-2">
-          <span className="font-mono font-bold text-muted w-6">{i + 1}</span>
-          <span className="flex-1 font-bold">{s.player}</span>
-          <span className="text-xs text-muted">{s.team}</span>
-          <div className="w-32 h-2.5 rounded-full bg-surface2 overflow-hidden">
-            <div className="h-full bg-brand" style={{ width: `${(s.goals / (data.scorers[0]?.goals || 1)) * 100}%` }} />
+    <div className="grid md:grid-cols-2 gap-4">
+      <Card eyebrow="LIVE · يتحدّث تلقائياً" title="الهدافون — مباشر">
+        <div className="text-[11px] text-muted mb-2 font-mono">المصدر: worldcup26.ir (يتحدّث كل 30 ثانية)</div>
+        {data.scorers.map((s, i) => (
+          <div key={s.player} className="flex items-center gap-3 my-2">
+            <span className="font-mono font-bold text-muted w-6">{i + 1}</span>
+            <span className="flex-1 font-bold">{s.player}</span>
+            <span className="text-xs text-muted">{s.team}</span>
+            <div className="w-28 h-2.5 rounded-full bg-surface2 overflow-hidden">
+              <div className="h-full bg-brand" style={{ width: `${(s.goals / top) * 100}%` }} />
+            </div>
+            <span className="font-arch font-black w-7 text-end">{s.goals}</span>
           </div>
-          <span className="font-arch font-black w-7 text-end">{s.goals}</span>
+        ))}
+      </Card>
+
+      <Card eyebrow="موثّق حسب المصادر" title="هدافو 2026 — القائمة الموثّقة">
+        <div className="text-[11px] text-muted mb-2 font-mono">القائمة المعتمدة لهدافي البطولة الحالية</div>
+        {curated.map((s, i) => (
+          <div key={s.player} className="flex items-center gap-3 my-2">
+            <span className="font-mono font-bold text-muted w-6">{s.rank}</span>
+            <span className="flex-1 font-bold">{s.player}</span>
+            <span className="text-xs text-muted">{s.country}</span>
+            <div className="w-28 h-2.5 rounded-full bg-surface2 overflow-hidden">
+              <div className="h-full bg-flood" style={{ width: `${(s.goals / (curated[0]?.goals || 1)) * 100}%` }} />
+            </div>
+            <span className="font-arch font-black w-7 text-end">{s.goals}</span>
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}
+
+function AllTimeTab({ items }: { items: AllTimeScorer[] }) {
+  const top = items[0]?.goals || 1;
+  return (
+    <div className="grid md:grid-cols-2 gap-4">
+      <Card eyebrow="ALL-TIME" title="هدافو كأس العالم عبر التاريخ">
+        <div className="text-[11px] text-muted mb-2 font-mono">إحصاءات رسمية 1930 — 2026 (FIFA / Statista)</div>
+        {items.map((s, i) => (
+          <div key={s.player} className="flex items-center gap-3 my-2">
+            <span className="font-mono font-bold text-muted w-6">{i + 1}</span>
+            <span className="flex-1 font-bold">{s.player}</span>
+            <span className="text-xs text-muted">{s.country}</span>
+            <div className="w-32 h-2.5 rounded-full bg-surface2 overflow-hidden">
+              <div className="h-full bg-brand" style={{ width: `${(s.goals / top) * 100}%` }} />
+            </div>
+            <span className="font-arch font-black w-7 text-end">{s.goals}</span>
+          </div>
+        ))}
+      </Card>
+
+      <Card eyebrow="LEGENDS" title="أعلى الهدافين عبر العصور">
+        <div className="flex items-end gap-2 h-[260px] mt-4">
+          {items.slice(0, 10).map((s) => (
+            <div key={s.player} className="flex-1 flex flex-col items-center justify-end gap-2">
+              <span className="font-arch font-black text-sm">{s.goals}</span>
+              <div
+                className="w-full rounded-t-lg bg-gradient-to-t from-[#7B2FF7] to-[#1FE09B]"
+                style={{ height: `${(s.goals / top) * 200}px` }}
+              />
+              <span className="text-[10px] text-muted text-center leading-tight h-8 overflow-hidden">{s.player}</span>
+            </div>
+          ))}
         </div>
-      ))}
-    </Card>
+        <div className="text-[11px] text-muted mt-3 font-mono">أول 10 هدافين في تاريخ كأس العالم</div>
+      </Card>
+    </div>
   );
 }
 

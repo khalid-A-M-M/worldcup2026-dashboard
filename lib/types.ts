@@ -57,7 +57,21 @@ export interface RecordItem {
   icon: string;
   label: string;
   value: string;
-  highlight: string;
+  hl: string;
+}
+
+export interface AllTimeScorer {
+  player: string;
+  country: string;
+  goals: number;
+}
+
+export interface CuratedScorer {
+  rank: number;
+  player: string;
+  country: string;
+  countryEn: string;
+  goals: number;
 }
 
 export interface WcData {

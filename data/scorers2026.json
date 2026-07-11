@@ -1,0 +1,12 @@
+[
+  { "rank": 1, "player": "ليونيل ميسي", "country": "الأرجنتين", "countryEn": "Argentina", "goals": 8 },
+  { "rank": 1, "player": "كيليان مبابي", "country": "فرنسا", "countryEn": "France", "goals": 8 },
+  { "rank": 3, "player": "إرلينغ هالاند", "country": "النرويج", "countryEn": "Norway", "goals": 7 },
+  { "rank": 4, "player": "هاري كين", "country": "إنجلترا", "countryEn": "England", "goals": 6 },
+  { "rank": 5, "player": "عثمان ديمبيلي", "country": "فرنسا", "countryEn": "France", "goals": 5 },
+  { "rank": 6, "player": "ميكيل أويارزابال", "country": "إسبانيا", "countryEn": "Spain", "goals": 4 },
+  { "rank": 6, "player": "فينيسيوس جونيور", "country": "البرازيل", "countryEn": "Brazil", "goals": 4 },
+  { "rank": 6, "player": "جود بيلينغهام", "country": "إنجلترا", "countryEn": "England", "goals": 4 },
+  { "rank": 6, "player": "خوليان كينيونيس", "country": "المكسيك", "countryEn": "Mexico", "goals": 4 },
+  { "rank": 6, "player": "إسماعيلا سار", "country": "السنغال", "countryEn": "Senegal", "goals": 4 }
+]

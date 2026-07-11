@@ -1,0 +1,19 @@
+[
+  { "player": "Lionel Messi", "country": "Argentina", "goals": 19 },
+  { "player": "Kylian Mbappé", "country": "France", "goals": 18 },
+  { "player": "Miroslav Klose", "country": "Germany", "goals": 16 },
+  { "player": "Ronaldo", "country": "Brazil", "goals": 15 },
+  { "player": "Gerd Müller", "country": "Germany", "goals": 14 },
+  { "player": "Just Fontaine", "country": "France", "goals": 13 },
+  { "player": "Harry Kane", "country": "England", "goals": 13 },
+  { "player": "Pelé", "country": "Brazil", "goals": 12 },
+  { "player": "Jürgen Klinsmann", "country": "Germany", "goals": 11 },
+  { "player": "Sándor Kocsis", "country": "Hungary", "goals": 11 },
+  { "player": "Gabriel Batistuta", "country": "Argentina", "goals": 10 },
+  { "player": "Teófilo Cubillas", "country": "Peru", "goals": 10 },
+  { "player": "Gary Lineker", "country": "England", "goals": 10 },
+  { "player": "Thomas Müller", "country": "Germany", "goals": 10 },
+  { "player": "Grzegorz Lato", "country": "Poland", "goals": 10 },
+  { "player": "Helmut Rahn", "country": "Germany", "goals": 10 },
+  { "player": "Cristiano Ronaldo", "country": "Portugal", "goals": 10 }
+]
