@@ -10,8 +10,9 @@ import {
   Radar,
 } from "recharts";
 import { WcData, RawGame } from "@/lib/types";
+import { loadWcData } from "@/lib/buildWc";
+import logo from "@/app/logo.png";
 
-const fetcher = (url: string) => fetch(url).then((r) => r.json());
 const STAGE_ORDER = ["المجموعات", "دور الـ32", "دور الـ16", "ربع النهائي", "نصف النهائي", "النهائي"];
 
 function stageOf(g: RawGame): string {
@@ -115,9 +116,10 @@ function Card({ eyebrow, title, children, className = "" }: any) {
 
 /* ================= PAGE ================= */
 export default function Dashboard({ initialData }: { initialData: WcData }) {
-  const { data: sd } = useSWR<WcData>("/api/wc", fetcher, {
+  const { data: sd } = useSWR<WcData>("wc-live", loadWcData, {
     refreshInterval: 30000,
     fallbackData: initialData,
+    revalidateOnFocus: true,
   });
   const data = sd ?? initialData;
 
@@ -445,7 +447,7 @@ export default function Dashboard({ initialData }: { initialData: WcData }) {
   return (
     <div className="wrap max-w-[1280px] mx-auto px-6 pb-24">
       <header className="flex items-center gap-4 py-6 flex-wrap">
-        <img src="/logo.png" alt="كأس العالم 2026" className="h-14 w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,.5)]" />
+        <img src={logo.src} alt="كأس العالم 2026" className="h-14 w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,.5)]" />
         <div className="flex flex-col leading-none">
           <span className="font-kf font-bold text-3xl brand-text">كأس العالم ٢٠٢٦</span>
           <span className="font-mono text-xs tracking-[2px] text-muted mt-1">FIFA WORLD CUP · USA · CANADA · MEXICO</span>

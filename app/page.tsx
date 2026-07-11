@@ -1,10 +1,10 @@
 import { fetchWc } from "@/lib/fetchWc";
-import { computeMetrics } from "@/lib/metrics";
+import { buildWcData } from "@/lib/buildWc";
 import recordsJson from "@/data/records.json";
 import { RecordItem, WcData } from "@/lib/types";
 import Dashboard from "@/components/Dashboard";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 const EMPTY = {
   totalGoals: 0,
@@ -23,30 +23,7 @@ const EMPTY = {
 export default async function Page() {
   let data: WcData;
   try {
-    const { games, stadiums, teams, groups } = await fetchWc();
-    const m = computeMetrics(games);
-    data = {
-      games,
-      stadiums,
-      teams,
-      groups,
-      records: recordsJson as RecordItem[],
-      scorers: m.scorers,
-      metrics: {
-        totalGoals: m.totalGoals,
-        avgGoals: m.avgGoals,
-        played: m.played,
-        total: m.total,
-        progressPct: m.progressPct,
-        fastestGoal: m.fastestGoal,
-        biggestWin: m.biggestWin,
-        mostGoalsMatch: m.mostGoalsMatch,
-        stageGoals: m.stageGoals,
-        heatmap: m.heatmap,
-        teamStats: m.teamStats,
-      },
-      updatedAt: new Date().toISOString(),
-    };
+    data = buildWcData(await fetchWc());
   } catch {
     data = {
       games: [],
