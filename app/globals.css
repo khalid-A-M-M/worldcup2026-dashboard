@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: linear-gradient(135deg, #ff2d78 0%, #7b2ff7 38%, #2d8cff 70%, #1fe09b 100%);
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(45, 140, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, rgba(255, 45, 120, 0.14), transparent 55%),
+    #0c1b2a;
+  color: #eaf1f7;
+  font-family: var(--font-plex), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.brand-text {
+  background: var(--brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border {
+  background: var(--brand);
+}
+
+/* hide scrollbar for horizontal tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-pulseDot {
+    animation: none !important;
+  }
+}
